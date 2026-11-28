@@ -5,6 +5,33 @@ const path = require("path");
 const { GoogleGenAI } = require("@google/genai");
 
 const app = express();
+
+// ==========================================
+// CORS - LOCAL DEVELOPMENT SUPPORT
+// ==========================================
+
+const allowedOrigins = [
+  "http://127.0.0.1:5500",
+  "http://localhost:5500"
+];
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+
+  if (allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
+
 const PORT = process.env.PORT || 3000;
 
 const TEXT_MODEL = process.env.GEMINI_MODEL;
