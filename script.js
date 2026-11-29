@@ -33,10 +33,6 @@ if (menuToggle && mainNav) {
   });
 }
 
-// ==========================================
-// 2. LIGHT / DARK THEME
-// ==========================================
-
 const themeToggle = $("#themeToggle");
 
 function applyTheme(theme) {
@@ -61,21 +57,7 @@ try {
 
 applyTheme(savedTheme);
 
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const newTheme = document.body.classList.contains("light-theme")
-      ? "dark"
-      : "light";
 
-    applyTheme(newTheme);
-
-    try {
-      localStorage.setItem("skillsphereTheme", newTheme);
-    } catch (error) {
-      console.warn("Theme could not be saved.");
-    }
-  });
-}
 
 // ==========================================
 // 3. CURRENT YEAR
