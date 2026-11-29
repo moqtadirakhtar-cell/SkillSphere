@@ -43,7 +43,7 @@ function applyTheme(theme) {
   document.body.classList.toggle("light-theme", theme === "light");
 
   if (themeToggle) {
-    themeToggle.textContent = theme === "light" ? "🌙" : "☀️";
+    themeToggle.textContent = theme === "light" ? "Dark" : "Light";
     themeToggle.setAttribute(
       "aria-label",
       theme === "light" ? "Switch to dark theme" : "Switch to light theme"
