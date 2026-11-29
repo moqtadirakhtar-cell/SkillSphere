@@ -1,575 +1,874 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google Search Console Verification -->
-  <meta name="google-site-verification" content="H0EvZ2bTDg2x_YtR8-i_3qiqlA--odsK7fpM09BFNyE">
-
-  <!-- Basic SEO -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1020">
   <meta name="robots" content="index, follow, max-image-preview:large">
 
   <title>SkillSphere – Free Coding Lessons & Student Learning Hub</title>
-
   <meta name="description" content="Learn HTML, CSS, JavaScript and school subjects for free with SkillSphere. Explore coding tutorials, quizzes, projects, study tools and AI learning support.">
-
+  <meta name="keywords" content="SkillSphere, student learning, coding for students, HTML tutorial, CSS tutorial, JavaScript tutorial, AI student coach">
+  <meta name="author" content="SkillSphere">
   <link rel="canonical" href="https://skillsphere-1fzr.onrender.com/">
 
-  <!-- Open Graph: Social Sharing -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SkillSphere">
   <meta property="og:title" content="SkillSphere – Free Coding Lessons & Student Learning Hub">
   <meta property="og:description" content="Learn HTML, CSS, JavaScript and school subjects for free with SkillSphere. Explore coding tutorials, quizzes, projects, study tools and AI learning support.">
   <meta property="og:url" content="https://skillsphere-1fzr.onrender.com/">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="SkillSphere">
 
-  <!-- Twitter Sharing -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="SkillSphere – Free Coding Lessons & Student Learning Hub">
   <meta name="twitter:description" content="Learn HTML, CSS, JavaScript and school subjects for free with SkillSphere. Explore coding tutorials, quizzes, projects, study tools and AI learning support.">
 
-  <!-- Website Identity -->
-  <meta name="application-name" content="SkillSphere">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Website CSS -->
   <link rel="stylesheet" href="/style.css">
 
-  <!-- Website JavaScript -->
-  <script src="/script.js" defer></script>
-
-  <!-- Structured Data for Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "SkillSphere",
-    "alternateName": [
-      "SkillSphere Student Platform",
-      "SkillSphere Learning Hub"
-    ],
     "url": "https://skillsphere-1fzr.onrender.com/",
-    "description": "A free student learning platform with study tools, quizzes, coding lessons, AI learning assistance, notes and practical projects."
+    "description": "A student learning platform for studying, coding and skill development."
   }
   </script>
+
+  <script src="/script.js" defer></script>
+
+  <style>
+    /* Existing game styles */
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .game-card {
+      min-width: 0;
+      padding: 24px;
+      border: 1px solid #e3e4f5;
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 12px 30px #393b8010;
+    }
+
+    .game-icon {
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 15px;
+      border-radius: 18px;
+      background: #eeebff;
+      font-size: 30px;
+    }
+
+    .game-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .game-card > p {
+      margin-bottom: 15px;
+    }
+
+    .game-screen {
+      padding: 17px;
+      border-radius: 15px;
+      background: #f4f3ff;
+      text-align: center;
+    }
+
+    .game-score {
+      margin: 9px;
+      color: #6045f5;
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .game-screen input {
+      width: 100%;
+      min-width: 0;
+      padding: 11px;
+      margin: 8px 0;
+      border: 1px solid #dedaf7;
+      border-radius: 10px;
+      background: white;
+    }
+
+    .game-button {
+      padding: 10px 13px;
+      margin: 4px;
+      border: 0;
+      border-radius: 10px;
+      background: #6045f5;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .game-button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 800px) {
+      .game-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <div class="background-glow glow-one" aria-hidden="true"></div>
-  <div class="background-glow glow-two" aria-hidden="true"></div>
-
   <!-- HEADER -->
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="SkillSphere home">
-      <span class="brand-mark">S</span>
-      <span>Skill<span class="brand-accent">Sphere</span></span>
-    </a>
+    <div class="container navbar">
 
-    <button class="icon-button menu-toggle" id="menuToggle"
-      aria-label="Open navigation" aria-expanded="false">☰</button>
+      <a href="/" class="logo" aria-label="SkillSphere Home">
+        <span>Skill</span>Sphere
+      </a>
 
-    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#study">Study</a>
-      <a href="#skills">Skills</a>
-      <a href="/html-tutorial.html">HTML Tutorial</a>
-      <a href="#coach">AI Coach</a>
-      <a href="#projects">Projects</a>
-      <a href="#business">Business</a>
-      <a href="#notes">Notes</a>
-      <a href="#learning-hub">Learning Hub</a>
-    </nav>
+      <button
+        id="menuToggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="mainNav">☰</button>
 
-    <button class="icon-button theme-toggle" id="themeToggle"
-      aria-label="Switch to light theme" title="Toggle theme">☀️</button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#study">Study</a>
+        <a href="#skills">Skills</a>
+        <a href="/html-tutorial.html">HTML Tutorial</a>
+        <a href="#coach">AI Coach</a>
+        <a href="#projects">Projects</a>
+        <a href="#business">Business</a>
+        <a href="#gameZone">Games</a>
+        <a href="#notes">Notes</a>
+        <a href="#learningHub">Learning Hub</a>
+      </nav>
+
+      <button
+        id="themeToggle"
+        class="icon-button theme-toggle"
+        type="button"
+        aria-label="Switch theme"
+        title="Toggle theme">☀️</button>
+
+    </div>
   </header>
 
   <main>
 
-    <!-- HERO SECTION -->
-    <section class="hero section-wrap" id="home">
+    <!-- PREMIUM HERO -->
+    <section id="home" class="hero-section">
+      <div class="container hero-content">
 
-      <div class="hero-copy reveal">
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          YOUR FUTURE STARTS HERE
-        </div>
+        <div class="hero-text">
+          <span class="eyebrow">LEARN • PRACTICE • GROW</span>
 
-        <h1>
-          Free Student Learning Platform.<br>
-          <span class="gradient-text">Learn, Code & Build Your Future.</span>
-        </h1>
+          <h1>
+            Learn Smarter.<br>
+            Achieve Bigger.
+          </h1>
 
-        <p class="hero-lede">
-          SkillSphere is an all-in-one student learning platform.
-          Study smarter, explore technology, build projects,
-          practise skills and turn your ideas into something real.
-        </p>
+          <p>
+            SkillSphere is your learning partner — study school subjects,
+            build useful skills, create projects and explore new opportunities.
+            All in one place.
+          </p>
 
-        <div class="hero-actions">
-          <a class="button button-primary" href="#study">
-            Start learning <span aria-hidden="true">↗</span>
-          </a>
+          <div class="hero-buttons">
+            <a href="#study" class="btn btn-primary">
+              🚀 Start Learning →
+            </a>
 
-          <a class="button button-secondary" href="#projects">
-            Explore projects
-          </a>
-        </div>
-
-        <div class="hero-points">
-          <div><span class="point-icon">📚</span><span>Study</span></div>
-          <div><span class="point-icon">💻</span><span>Build</span></div>
-          <div><span class="point-icon">🚀</span><span>Grow</span></div>
-        </div>
-      </div>
-
-      <div class="hero-visual reveal">
-        <div class="orbit orbit-a"></div>
-        <div class="orbit orbit-b"></div>
-
-        <article class="journey-card">
-          <div class="rocket-orb">🚀</div>
-          <p class="eyebrow">YOUR LEARNING JOURNEY</p>
-          <h2>Small steps.<br>Big dreams.</h2>
-
-          <div class="progress-track"><span></span></div>
-
-          <div class="progress-caption">
-            <span>Today’s momentum</span>
-            <strong>Keep going!</strong>
+            <a href="#gameZone" class="btn btn-secondary">
+              🎮 Play & Learn
+            </a>
           </div>
+        </div>
 
-          <div class="mini-badge">
-            <span class="mini-badge-icon">✦</span>
-            Curiosity looks good on you
+        <!-- New dashboard-style hero illustration -->
+        <div class="hero-visual">
+          <div class="ss-hero-scene">
+
+            <div class="ss-orbit ss-orbit-one"></div>
+            <div class="ss-orbit ss-orbit-two"></div>
+
+            <div class="ss-floating-card ss-card-top">
+              <span class="ss-card-label">YOUR LEARNING SPACE</span>
+              <strong>Learn. Build. Grow.</strong>
+              <div class="ss-card-line"></div>
+              <div class="ss-card-line short"></div>
+            </div>
+
+            <div class="ss-main-window">
+              <div class="ss-window-bar">
+                <div class="ss-window-dots">
+                  <i></i><i></i><i></i>
+                </div>
+                <span>skillsphere.app</span>
+              </div>
+
+              <div class="ss-window-content">
+                <div class="ss-window-sidebar">
+                  <div class="ss-sidebar-logo">S</div>
+                  <span class="active"></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <div class="ss-window-main">
+                  <div class="ss-window-heading">
+                    <div>
+                      <small>WELCOME BACK</small>
+                      <strong>Your progress</strong>
+                    </div>
+                    <div class="ss-profile-dot">S</div>
+                  </div>
+
+                  <div class="ss-progress-card">
+                    <div>
+                      <small>WEEKLY LEARNING</small>
+                      <strong>Keep moving forward.</strong>
+                    </div>
+                    <div class="ss-progress-ring">
+                      <span>75%</span>
+                    </div>
+                  </div>
+
+                  <div class="ss-mini-grid">
+                    <div class="ss-mini-card">
+                      <span class="ss-mini-icon purple">01</span>
+                      <b>Study</b>
+                      <small>Learn smarter</small>
+                    </div>
+
+                    <div class="ss-mini-card">
+                      <span class="ss-mini-icon blue">02</span>
+                      <b>Skills</b>
+                      <small>Build abilities</small>
+                    </div>
+
+                    <div class="ss-mini-card">
+                      <span class="ss-mini-icon orange">03</span>
+                      <b>Projects</b>
+                      <small>Create ideas</small>
+                    </div>
+                  </div>
+
+                  <div class="ss-window-bottom">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ss-floating-card ss-card-bottom">
+              <div class="ss-check-icon">✓</div>
+              <div>
+                <strong>One step at a time</strong>
+                <small>Make progress every day</small>
+              </div>
+            </div>
+
+            <div class="ss-glow ss-glow-one"></div>
+            <div class="ss-glow ss-glow-two"></div>
+
           </div>
-        </article>
-
-        <div class="floating-chip chip-top">✨ Keep learning</div>
-        <div class="floating-chip chip-bottom">⚡ Make something real</div>
-      </div>
-
-    </section>
-
-    <!-- STUDY SECTION -->
-    <section class="section-wrap section-block" id="study">
-
-      <div class="section-heading reveal">
-        <p class="eyebrow">LEARN SMARTER</p>
-        <h2>Your study space<span class="heading-dot">.</span></h2>
-        <p>
-          Understand concepts, practise questions,
-          and build confidence one topic at a time.
-        </p>
-      </div>
-
-      <div class="card-grid three-col">
-
-        <article class="feature-card reveal">
-          <div class="feature-icon icon-violet">📖</div>
-          <span class="card-kicker">01 / LEARN</span>
-          <h3>Make it simple</h3>
-          <p>Break challenging topics into small, understandable explanations.</p>
-          <a class="text-link" href="#coach">Ask the Coach <span>→</span></a>
-        </article>
-
-        <article class="feature-card reveal">
-          <div class="feature-icon icon-teal">✍️</div>
-          <span class="card-kicker">02 / PRACTISE</span>
-          <h3>Learn by doing</h3>
-          <p>Use short activities and quizzes to check what you understand.</p>
-          <a class="text-link" href="#quiz">Try a quiz <span>→</span></a>
-        </article>
-
-        <article class="feature-card reveal">
-          <div class="feature-icon icon-orange">🎯</div>
-          <span class="card-kicker">03 / REVISE</span>
-          <h3>Remember more</h3>
-          <p>Review key ideas and revisit difficult parts at your own pace.</p>
-          <a class="text-link" href="#quiz">Test yourself <span>→</span></a>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- SKILLS SECTION -->
-    <section class="section-block section-muted" id="skills">
-
-      <div class="section-wrap">
-
-        <div class="section-heading reveal">
-          <p class="eyebrow">LEVEL UP</p>
-          <h2>Skills for tomorrow<span class="heading-dot">.</span></h2>
-          <p>Start with the basics. Grow through projects, practice, and curiosity.</p>
         </div>
 
-        <div class="card-grid three-col">
-
-          <article class="skill-card reveal">
-            <div class="skill-card-top">
-              <span class="skill-symbol">⌘</span>
-              <span class="skill-level">BEGINNER</span>
-            </div>
-            <h3>Web development</h3>
-            <p>Learn HTML, CSS, and JavaScript by making your own websites.</p>
-            <div class="skill-tags">
-              <span>HTML</span><span>CSS</span><span>JS</span>
-            </div>
-          </article>
-
-          <article class="skill-card reveal">
-            <div class="skill-card-top">
-              <span class="skill-symbol">✳</span>
-              <span class="skill-level">EXPLORE</span>
-            </div>
-            <h3>Artificial intelligence</h3>
-            <p>Understand AI, ask better questions, and check its answers carefully.</p>
-            <div class="skill-tags">
-              <span>AI basics</span><span>Prompting</span>
-            </div>
-          </article>
-
-          <article class="skill-card reveal">
-            <div class="skill-card-top">
-              <span class="skill-symbol">↗</span>
-              <span class="skill-level">EVERY DAY</span>
-            </div>
-            <h3>Problem solving</h3>
-            <p>Spot everyday problems and design thoughtful, useful solutions.</p>
-            <div class="skill-tags">
-              <span>Ideas</span><span>Logic</span>
-            </div>
-          </article>
-
-        </div>
       </div>
     </section>
 
-    <!-- AI COACH SECTION -->
-    <section class="section-wrap section-block" id="coach">
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section dashboard-section reveal">
+      <div class="container">
 
-      <div class="section-heading reveal">
-        <p class="eyebrow">YOUR LEARNING ASSISTANT</p>
-        <h2>Meet your AI Coach<span class="heading-dot">.</span></h2>
-        <p>Ask questions, practise coding, and keep learning with SkillSphere Coach.</p>
-      </div>
+        <div class="section-heading">
+          <span class="eyebrow">YOUR PERSONAL SPACE</span>
+          <h2>Student Dashboard</h2>
+          <p>Track your daily learning goals and progress.</p>
+        </div>
 
-      <div class="coach-shell reveal">
+        <div class="dashboard-grid">
 
-        <div class="coach-top">
-          <div class="coach-avatar">✦</div>
+          <div class="dashboard-card">
+            <h3>Today's Progress</h3>
 
-          <div>
-            <strong>SkillSphere Coach</strong>
-            <p>
-              <span class="status-dot"></span>
-              <span id="coachStatus">Demo mode · Ready to help</span>
+            <p id="dashboardProgressText">
+              0 of 4 goals completed
+            </p>
+
+            <div class="dashboard-progress-track">
+              <div id="dashboardProgressBar"></div>
+            </div>
+
+            <p id="dashboardStreak">0 day streak</p>
+
+            <p id="dashboardSaveStatus" aria-live="polite">
+              Progress will save automatically.
             </p>
           </div>
 
-          <button id="clearChat" class="quiet-button" type="button">
-            Clear chat
-          </button>
-        </div>
+          <div class="dashboard-card">
+            <h3>Today's Learning Goals</h3>
 
-        <div class="suggestion-row" aria-label="Suggested questions">
-          <button type="button" class="suggestion"
-            data-prompt="Explain photosynthesis in simple words">
-            Explain photosynthesis
-          </button>
+            <div id="dashboardGoals">
 
-          <button type="button" class="suggestion"
-            data-prompt="What is HTML?">
-            What is HTML?
-          </button>
+              <label class="dashboard-goal">
+                <input type="checkbox" data-goal="study">
+                <span>Complete a study session</span>
+              </label>
 
-          <button type="button" class="suggestion"
-            data-prompt="Give me a study plan for today">
-            Study plan
-          </button>
-        </div>
+              <label class="dashboard-goal">
+                <input type="checkbox" data-goal="coding">
+                <span>Practice coding</span>
+              </label>
 
-        <div class="chat-messages" id="chatMessages" aria-live="polite">
-          <div class="chat-message bot-message">
-            <span class="message-avatar">✦</span>
-            <div class="message-bubble">
-              Hey there! 👋 I’m your learning companion.
-              Ask a question, or choose one of the ideas above to get started.
+              <label class="dashboard-goal">
+                <input type="checkbox" data-goal="skills">
+                <span>Learn one new skill</span>
+              </label>
+
+              <label class="dashboard-goal">
+                <input type="checkbox" data-goal="revision">
+                <span>Revise what you learned</span>
+              </label>
+
             </div>
+
+            <button id="dashboardReset" class="btn btn-secondary" type="button">
+              Reset Today's Goals
+            </button>
+
           </div>
         </div>
-
-        <form class="chat-form" id="chatForm">
-          <label class="sr-only" for="chatInput">Your question</label>
-          <input id="chatInput" name="question" maxlength="1000"
-            autocomplete="off" placeholder="Ask a learning question..." required>
-          <button class="button button-primary" type="submit">
-            Send <span>↑</span>
-          </button>
-        </form>
-
-        <p class="privacy-note">
-          Learning demo only. Don’t share passwords, addresses,
-          or other private information.
-        </p>
-
       </div>
     </section>
 
-    <!-- MAIN QUIZ -->
-    <section class="section-block section-muted" id="quiz">
+    <!-- STUDY -->
+    <section id="study" class="section reveal">
+      <div class="container">
 
-      <div class="section-wrap">
-
-        <div class="section-heading reveal">
-          <p class="eyebrow">A QUICK CHALLENGE</p>
-          <h2>Give your brain a boost<span class="heading-dot">.</span></h2>
-          <p>One quick question. Instant feedback. Keep your curiosity switched on.</p>
+        <div class="section-heading">
+          <span class="eyebrow">LEARN SMARTER</span>
+          <h2>Study Zone</h2>
+          <p>Make your learning journey more organized and effective.</p>
         </div>
 
-        <div class="quiz-panel reveal">
+        <div class="feature-grid">
 
-          <div class="quiz-meta">
-            <span class="quiz-label">WEB BASICS</span>
+          <article class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Learn</h3>
+            <p>Understand topics step by step with simple explanations.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">✍️</div>
+            <h3>Practice</h3>
+            <p>Practice what you learn and improve your understanding.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Test Yourself</h3>
+            <p>Check your knowledge with interactive quizzes.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <h3>Revise</h3>
+            <p>Review important concepts and strengthen your learning.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section reveal">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">BUILD YOUR FUTURE</span>
+          <h2>Explore Skills</h2>
+          <p>Start learning practical digital skills.</p>
+        </div>
+
+        <div class="feature-grid">
+
+          <article class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3>Web Development</h3>
+            <p>Learn how websites are created using HTML, CSS and JavaScript.</p>
+            <a href="#learningHub" class="text-link">Explore Lessons →</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>Artificial Intelligence</h3>
+            <p>Understand AI concepts and learn how AI tools can help you study.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>Creative Skills</h3>
+            <p>Explore design, creativity and digital content creation.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">💡</div>
+            <h3>Problem Solving</h3>
+            <p>Practice logical thinking and learn to solve everyday problems.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+        <!-- AI STUDENT COACH -->
+    <section id="coach" class="section ai-section reveal">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">YOUR LEARNING ASSISTANT</span>
+          <h2>AI Student Coach</h2>
+          <p>Ask questions and get learning explanations in simple language.</p>
+        </div>
+
+        <div class="chat-container">
+
+          <div class="chat-header">
+            <div>
+              <h3>SkillSphere AI Coach</h3>
+              <span id="coachStatus" aria-live="polite">Ready to help</span>
+            </div>
+
+            <button id="clearChat" type="button" class="btn btn-secondary">
+              Clear Chat
+            </button>
+          </div>
+
+          <div id="chatMessages" class="chat-messages" aria-live="polite">
+            <div class="chat-message bot-message">
+              <div class="message-avatar">🤖</div>
+              <div class="message-bubble">
+                Hello! I am your SkillSphere AI Coach.
+                Ask me about school subjects, coding, skills or projects.
+              </div>
+            </div>
+          </div>
+
+          <div class="suggestion-list">
+            <button class="suggestion" type="button"
+              data-prompt="Explain photosynthesis in simple Hinglish.">
+              Explain Photosynthesis
+            </button>
+
+            <button class="suggestion" type="button"
+              data-prompt="Teach me HTML from the beginning.">
+              Learn HTML
+            </button>
+
+            <button class="suggestion" type="button"
+              data-prompt="Give me a beginner-friendly coding project idea.">
+              Project Idea
+            </button>
+          </div>
+
+          <form id="chatForm" class="chat-form">
+            <input
+              type="text"
+              id="chatInput"
+              placeholder="Ask your learning question..."
+              autocomplete="off"
+              maxlength="4000"
+              required
+              aria-label="Enter your question">
+
+            <button type="submit" class="btn btn-primary">
+              Send →
+            </button>
+          </form>
+
+          <p class="small-text">
+            AI answers can sometimes be incorrect. Verify important
+            school information with trusted learning materials.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI GAMES -->
+    <section id="gameZone" class="section game-section reveal">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">LEARN THROUGH PLAY</span>
+          <h2>Mini Games Zone 🎮</h2>
+          <p>Take a fun break and challenge your brain!</p>
+        </div>
+
+        <div class="game-grid">
+
+          <article class="game-card">
+            <div class="game-icon">🧠</div>
+            <h3>Number Memory</h3>
+            <p>Remember the number before it disappears.</p>
+
+            <div class="game-screen">
+              <p id="memoryMessage" aria-live="polite">
+                Ready for a challenge?
+              </p>
+
+              <div id="memoryNumber" class="game-score">?</div>
+
+              <input
+                id="memoryInput"
+                type="number"
+                inputmode="numeric"
+                placeholder="Enter the number"
+                disabled
+                aria-label="Your remembered number">
+
+              <button id="memoryStart" class="game-button" type="button">
+                Start Game
+              </button>
+
+              <button id="memoryCheck" class="game-button" type="button" disabled>
+                Check Answer
+              </button>
+
+              <p>Score: <strong id="memoryScore">0</strong></p>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="game-icon">⚡</div>
+            <h3>Quick Maths</h3>
+            <p>Practice questions and improve your calculation skills.</p>
+            <a href="#quiz" class="btn btn-primary">Play Quiz →</a>
+          </article>
+
+          <article class="game-card">
+            <div class="game-icon">💡</div>
+            <h3>Brain Challenge</h3>
+            <p>Challenge yourself with questions in the SkillSphere Quiz.</p>
+            <a href="#quiz" class="btn btn-primary">Start Challenge →</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="section reveal">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+          <h2>SkillSphere Quiz</h2>
+          <p>Answer the questions and check your score.</p>
+        </div>
+
+        <div class="quiz-container">
+
+          <div class="quiz-top">
             <span id="quizCount">QUESTION 1 / 5</span>
           </div>
 
-          <div class="quiz-progress">
-            <span id="quizProgress"></span>
+          <div class="quiz-progress-track">
+            <div id="quizProgress"></div>
           </div>
 
           <h3 id="quizQuestion">
             Which language gives a webpage its structure?
           </h3>
 
-          <div class="quiz-options" id="quizOptions"></div>
+          <div id="quizOptions" class="quiz-options"></div>
 
-          <div class="quiz-bottom">
-            <p id="quizFeedback" aria-live="polite">
-              Choose the best answer to continue.
-            </p>
-
-            <button class="button button-secondary" id="nextQuestion"
-              type="button" disabled>
-              Next question →
-            </button>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section class="section-wrap section-block" id="projects">
-
-      <div class="section-heading reveal">
-        <p class="eyebrow">LEARN BY BUILDING</p>
-        <h2>Ideas into projects<span class="heading-dot">.</span></h2>
-        <p>Small projects are how big skills begin. Pick an idea and start experimenting.</p>
-      </div>
-
-      <div class="card-grid three-col">
-
-        <article class="project-card reveal">
-          <div class="project-art art-purple">
-            <span>🌐</span>
-            <small>PROJECT 01</small>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span>HTML + CSS</span><span>↗</span>
-            </div>
-            <h3>Personal portfolio</h3>
-            <p>Create a home for your skills, projects, and achievements.</p>
-          </div>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-art art-green">
-            <span>🧩</span>
-            <small>PROJECT 02</small>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span>JAVASCRIPT</span><span>↗</span>
-            </div>
-            <h3>Quiz application</h3>
-            <p>Build questions, track scores, and give instant feedback.</p>
-          </div>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-art art-orange">
-            <span>🤖</span>
-            <small>PROJECT 03</small>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span>AI CONCEPTS</span><span>↗</span>
-            </div>
-            <h3>Study assistant</h3>
-            <p>Design a helpful tool that supports student learning.</p>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- BUSINESS SECTION -->
-    <section class="section-wrap section-block" id="business">
-
-      <div class="business-panel reveal">
-
-        <div class="business-copy">
-          <p class="eyebrow">IDEAS INTO ACTION</p>
-
-          <h2>
-            Think like a builder.<br>
-            <span class="gradient-text">Help solve a problem.</span>
-          </h2>
-
-          <p>
-            Start with something small: notice a problem, design a solution,
-            test your idea, and improve it from feedback.
-            You don’t need a big budget to begin learning.
+          <p id="quizFeedback" aria-live="polite">
+            Choose the best answer to continue.
           </p>
 
-          <a class="button button-primary" href="#projects">
-            Explore project ideas ↗
-          </a>
-        </div>
-
-        <div class="steps-list">
-          <div><span>01</span><strong>Find a real problem</strong><i>↓</i></div>
-          <div><span>02</span><strong>Sketch a solution</strong><i>↓</i></div>
-          <div><span>03</span><strong>Build a prototype</strong><i>↓</i></div>
-          <div><span>04</span><strong>Ask for feedback</strong><i>✦</i></div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- NOTES SECTION -->
-    <section id="notes" class="section-wrap section-block">
-
-      <div class="section-heading">
-        <p class="eyebrow">YOUR STUDY SPACE</p>
-        <h2>My Study Notes<span class="heading-dot">.</span></h2>
-        <p>Apne notes likho aur save karo.</p>
-      </div>
-
-      <div class="notes-panel">
-
-        <input id="noteTitle" type="text"
-          placeholder="Note ka title..." maxlength="80">
-
-        <textarea id="noteContent" rows="5"
-          placeholder="Yahan apne notes likho..."></textarea>
-
-        <button class="button button-primary" id="saveNote"
-          type="button">
-          Save Note
-        </button>
-
-        <p id="noteStatus" aria-live="polite"></p>
-        <div id="notesList"></div>
-
-      </div>
-    </section>
-
-    <!-- SKILLSPHERE LEARNING HUB -->
-    <section id="learning-hub" class="learning-hub">
-
-      <h2>🚀 Explore SkillSphere</h2>
-      <p>Learn smarter. Build skills. Create your future.</p>
-
-      <div class="hub-grid">
-
-        <!-- STUDY HUB -->
-        <article class="hub-card">
-          <h3>📚 Study Hub</h3>
-          <p>Learn school subjects in simple words.</p>
-
-          <input id="study-question" placeholder="Ask a study question">
-
-          <button onclick="askHubAI('study-question')">
-            Ask AI Coach
+          <button
+            id="nextQuestion"
+            class="btn btn-primary"
+            type="button"
+            disabled>
+            Next question →
           </button>
 
-          <div id="study-answer" class="hub-answer"></div>
-        </article>
+        </div>
+      </div>
+    </section>
 
-        <!-- SKILLS ACADEMY -->
-        <article class="hub-card">
-          <h3>🚀 Skills Academy</h3>
-          <p>Choose a skill to practise.</p>
+    <!-- LEARNING HUB -->
+    <section id="learningHub" class="section reveal">
+      <div class="container">
 
-          <button onclick="showLesson('HTML')">Learn HTML</button>
-          <button onclick="showLesson('CSS')">Learn CSS</button>
-          <button onclick="showLesson('JavaScript')">Learn JavaScript</button>
+        <div class="section-heading">
+          <span class="eyebrow">PRACTICAL LEARNING</span>
+          <h2>Online Coding Lab</h2>
+          <p>Start learning web development step by step.</p>
+        </div>
 
-          <div id="skill-lesson" class="hub-answer"></div>
-        </article>
+        <div class="feature-grid">
 
-        <!-- EARNING LAB -->
-        <article class="hub-card">
-          <h3>💰 Earning Lab</h3>
-          <p>Build skills before building a business.</p>
+          <article class="feature-card">
+            <div class="feature-icon">🧱</div>
+            <h3>HTML Tutorial</h3>
+            <p>Learn webpage structure, elements, tags and forms.</p>
+            <button type="button" class="btn btn-primary"
+              onclick="showLesson('HTML')">Start HTML</button>
+          </article>
 
-          <ul>
-            <li>Learn web design for free.</li>
-            <li>Create sample websites.</li>
-            <li>Find problems you can solve.</li>
-            <li>Ask a parent or guardian before paid work.</li>
-          </ul>
-        </article>
+          <article class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>CSS Tutorial</h3>
+            <p>Learn colors, layouts, spacing and responsive design.</p>
+            <button type="button" class="btn btn-primary"
+              onclick="showLesson('CSS')">Start CSS</button>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>JavaScript Tutorial</h3>
+            <p>Learn programming basics and make webpages interactive.</p>
+            <button type="button" class="btn btn-primary"
+              onclick="showLesson('JavaScript')">Start JavaScript</button>
+          </article>
+
+        </div>
+
+        <div class="hub-ai-box">
+          <h3>Ask Learning Hub AI</h3>
+          <p>Ask a question about your coding lessons.</p>
+
+          <input
+            type="text"
+            id="hubQuestion"
+            placeholder="Example: What is HTML?"
+            maxlength="4000">
+
+          <button type="button" class="btn btn-primary"
+            onclick="askHubAI()">Ask AI →</button>
+
+          <div id="hubAnswer" class="hub-ai-answer" aria-live="polite"></div>
+        </div>
+
+      </div>
+    </section>
+        <!-- PROJECTS -->
+    <section id="projects" class="section reveal">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">CREATE SOMETHING</span>
+          <h2>Project Ideas</h2>
+          <p>Learn by building small and useful projects.</p>
+        </div>
+
+        <div class="feature-grid">
+
+          <article class="feature-card">
+            <div class="feature-icon">🌦️</div>
+            <h3>Weather Information Page</h3>
+            <p>Create a webpage that displays weather information.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Personal Notes App</h3>
+            <p>Build a simple application to write and organize notes.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Daily Goals Tracker</h3>
+            <p>Create a checklist to track daily learning goals.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Study Planner</h3>
+            <p>Build a simple tool to organize study tasks.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSINESS -->
+    <section id="business" class="section reveal">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">THINK CREATIVELY</span>
+          <h2>Business & Problem Solving</h2>
+          <p>Learn how ideas can solve real-world problems.</p>
+        </div>
+
+        <div class="feature-grid">
+
+          <article class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Find a Problem</h3>
+            <p>Observe everyday problems that people need help solving.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">💡</div>
+            <h3>Create a Solution</h3>
+            <p>Think of a useful solution using your knowledge and skills.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🛠️</div>
+            <h3>Build a Prototype</h3>
+            <p>Create a small demonstration of your idea.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Improve Your Idea</h3>
+            <p>Collect feedback and improve your project responsibly.</p>
+          </article>
+
+        </div>
+
+        <div class="business-formula">
+          <h3>Remember This Formula</h3>
+          <p>Skill → Problem → Solution → Feedback → Improvement</p>
+        </div>
 
       </div>
     </section>
 
-    <!-- FAQ SECTION -->
-    <section class="section-wrap section-block" id="faq">
+    <!-- NOTES -->
+    <section id="notes" class="section reveal">
+      <div class="container">
 
-      <div class="section-heading">
-        <p class="eyebrow">COMMON QUESTIONS</p>
-        <h2>Frequently Asked Questions<span class="heading-dot">.</span></h2>
-        <p>Find answers to common questions about SkillSphere.</p>
+        <div class="section-heading">
+          <span class="eyebrow">SAVE YOUR LEARNING</span>
+          <h2>My Notes</h2>
+          <p>Write and save your important learning notes in this browser.</p>
+        </div>
+
+        <div class="notes-container">
+
+          <div class="notes-form">
+
+            <label for="noteTitle">Note Title</label>
+            <input type="text" id="noteTitle"
+              placeholder="Enter note title" maxlength="100">
+
+            <label for="noteContent">Note Content</label>
+            <textarea id="noteContent" rows="5"
+              placeholder="Write your notes here..."
+              maxlength="10000"></textarea>
+
+            <button id="saveNote" type="button" class="btn btn-primary">
+              Save Note
+            </button>
+
+            <p id="noteStatus" aria-live="polite"></p>
+          </div>
+
+          <div class="saved-notes">
+            <h3>Saved Notes</h3>
+            <div id="notesList"></div>
+          </div>
+
+        </div>
       </div>
+    </section>
 
-      <div class="faq-list">
+    <!-- FAQ -->
+    <section id="faq" class="section reveal">
+      <div class="container">
 
-        <details class="faq-item">
-          <summary>What is SkillSphere?</summary>
-          <p>SkillSphere is a student learning platform where learners can explore school subjects, practise coding, build projects and develop useful skills.</p>
-        </details>
+        <div class="section-heading">
+          <span class="eyebrow">HELP CENTER</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
 
-        <details class="faq-item">
-          <summary>Is SkillSphere free?</summary>
-          <p>SkillSphere provides free learning tools and resources. Some features may depend on service availability.</p>
-        </details>
+        <div class="faq-list">
 
-        <details class="faq-item">
-          <summary>Can beginners learn coding here?</summary>
-          <p>Yes. Beginners can explore HTML, CSS and JavaScript through simple lessons and project ideas.</p>
-        </details>
+          <details class="faq-item">
+            <summary>What is SkillSphere?</summary>
+            <p>
+              SkillSphere is a learning platform that brings together
+              study tools, coding tutorials, projects and skill development.
+            </p>
+          </details>
 
-        <details class="faq-item">
-          <summary>What can students learn on SkillSphere?</summary>
-          <p>Students can explore study topics, web development, AI basics, problem-solving and practical projects.</p>
-        </details>
+          <details class="faq-item">
+            <summary>Can I learn coding here?</summary>
+            <p>
+              Yes. You can explore HTML, CSS and JavaScript tutorials
+              through the Learning Hub.
+            </p>
+          </details>
 
-        <details class="faq-item">
-          <summary>Does SkillSphere provide AI learning assistance?</summary>
-          <p>SkillSphere includes an AI Coach feature for learning questions, subject explanations and study support. Availability depends on the AI service.</p>
-        </details>
+          <details class="faq-item">
+            <summary>How does the AI Student Coach work?</summary>
+            <p>
+              The AI Student Coach sends your question to the SkillSphere
+              server, which connects to the configured Google Gemini model.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Are my notes saved?</summary>
+            <p>
+              Notes are saved in your browser's local storage.
+              They are not automatically synced across devices.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does SkillSphere require an account?</summary>
+            <p>
+              The current version does not require an account for its
+              local learning tools.
+            </p>
+          </details>
+
+        </div>
+      </div>
+    </section>
+        <!-- CTA -->
+    <section class="cta-section reveal">
+      <div class="container">
+
+        <h2>Your Learning Journey Starts Now!</h2>
+        <p>Learn something new, practice regularly and keep improving.</p>
+
+        <a href="#dashboard" class="btn btn-primary">
+          Go to Dashboard →
+        </a>
 
       </div>
     </section>
@@ -578,131 +877,49 @@
 
   <!-- FOOTER -->
   <footer class="site-footer">
+    <div class="container footer-content">
 
-    <a class="brand" href="#home">
-      <span class="brand-mark">S</span>
-      <span>Skill<span class="brand-accent">Sphere</span></span>
-    </a>
+      <div>
+        <a href="/" class="logo">
+          <span>Skill</span>Sphere
+        </a>
+        <p>Learn. Create. Improve. Grow.</p>
+      </div>
 
-    <p>Stay curious. Keep building. ✨</p>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#study">Study</a>
+        <a href="#skills">Skills</a>
+        <a href="#coach">AI Coach</a>
+        <a href="#gameZone">Games</a>
+        <a href="#faq">FAQ</a>
+      </div>
 
-    <span class="footer-copy">
-      © <span id="currentYear"></span> SkillSphere · Made for learners
-    </span>
+      <p class="copyright">
+        © <span id="currentYear"></span> SkillSphere. All rights reserved.
+      </p>
 
+    </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- LEARNING HUB STYLES -->
-  <style>
-    .learning-hub {
-      padding: 32px 16px;
-      margin: 24px auto;
-      max-width: 1100px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #10172a, #202c50);
-      color: white;
-      font-family: Arial, sans-serif;
-    }
-
-    .learning-hub h2 {
-      text-align: center;
-    }
-
-    .learning-hub > p {
-      text-align: center;
-      color: #cbd5e1;
-    }
-
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
-      margin-top: 24px;
-    }
-
-    .hub-card {
-      background: #ffffff12;
-      border: 1px solid #ffffff25;
-      border-radius: 16px;
-      padding: 18px;
-      overflow-wrap: anywhere;
-    }
-
-    .hub-card button {
-      margin: 5px 3px;
-      padding: 10px 13px;
-      border: 0;
-      border-radius: 9px;
-      background: #6d8cff;
-      color: white;
-      cursor: pointer;
-    }
-
-    .hub-card button:hover {
-      background: #4f65d8;
-    }
-
-    .hub-card input {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 11px;
-      margin: 8px 0;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-    }
-
-    .hub-answer {
-      margin-top: 12px;
-      white-space: pre-wrap;
-    }
-
-    .faq-list {
-      display: grid;
-      gap: 12px;
-      max-width: 850px;
-      margin: 28px auto 0;
-    }
-
-    .faq-item {
-      padding: 18px 20px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .faq-item summary {
-      cursor: pointer;
-      font-weight: 700;
-      line-height: 1.5;
-    }
-
-    .faq-item p {
-      margin: 12px 0 0;
-      line-height: 1.7;
-      color: inherit;
-      opacity: 0.85;
-    }
-
-    .faq-item[open] summary {
-      margin-bottom: 4px;
-    }
-  </style>
-
-  <!-- LEARNING HUB JAVASCRIPT -->
+  <!-- LEARNING HUB AI -->
   <script>
-    async function askHubAI(inputId) {
-      const input = document.getElementById(inputId);
-      const output = document.getElementById("study-answer");
-      const question = input.value.trim();
+    async function askHubAI() {
+      const questionInput = document.getElementById("hubQuestion");
+      const answerBox = document.getElementById("hubAnswer");
+
+      if (!questionInput || !answerBox) return;
+
+      const question = questionInput.value.trim();
 
       if (!question) {
-        output.textContent = "Pehle apna question likho.";
+        answerBox.textContent = "Pehle apna question likho.";
         return;
       }
 
-      output.textContent = "AI soch raha hai...";
+      answerBox.textContent = "AI answer taiyar kar raha hai...";
 
       try {
         const response = await fetch("/api/chat", {
@@ -713,20 +930,24 @@
           body: JSON.stringify({ question })
         });
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
 
         if (!response.ok) {
-          throw new Error(data.error || "AI request failed");
+          throw new Error(data.error || "AI se answer nahi mila.");
         }
 
-        output.textContent = data.answer || "Koi answer nahi mila.";
+        answerBox.textContent =
+          data.answer || "AI se readable answer nahi mila.";
 
       } catch (error) {
-        output.textContent =
-          "AI se connection nahi hua. Server check karo.";
+        console.error("Learning Hub AI error:", error);
+        answerBox.textContent =
+          error.message || "Server se connection nahi ho paya.";
       }
     }
+  </script>
 
+  <script>
     const lessons = {
       HTML: "HTML webpage ka structure banata hai.",
       CSS: "CSS webpage ko style karta hai.",
@@ -742,6 +963,72 @@
         window.location.href = "/javascript-tutorial.html";
       }
     }
+  </script>
+
+  <!-- NUMBER MEMORY MINI-GAME -->
+  <script>
+    (() => {
+      const start = document.getElementById("memoryStart");
+      const check = document.getElementById("memoryCheck");
+      const input = document.getElementById("memoryInput");
+      const numberBox = document.getElementById("memoryNumber");
+      const message = document.getElementById("memoryMessage");
+      const scoreBox = document.getElementById("memoryScore");
+
+      if (!start || !check || !input || !numberBox || !message || !scoreBox) {
+        return;
+      }
+
+      let answer = "";
+      let score = 0;
+      let roundTimer = null;
+
+      start.addEventListener("click", () => {
+        clearTimeout(roundTimer);
+
+        answer = String(Math.floor(100 + Math.random() * 900));
+
+        numberBox.textContent = answer;
+        message.textContent = "Number ko yaad karo!";
+
+        input.value = "";
+        input.disabled = true;
+        check.disabled = true;
+        start.disabled = true;
+
+        roundTimer = setTimeout(() => {
+          numberBox.textContent = "?";
+          message.textContent = "Number chhup gaya! Ab yaad karke likho.";
+
+          input.disabled = false;
+          check.disabled = false;
+          start.disabled = false;
+
+          input.focus();
+        }, 2500);
+      });
+
+      check.addEventListener("click", () => {
+        const guess = input.value.trim();
+
+        if (!guess) {
+          message.textContent = "Pehle apna answer likho.";
+          return;
+        }
+
+        if (guess === answer) {
+          score += 1;
+          scoreBox.textContent = String(score);
+          message.textContent = "Correct! Shabash! 🎉";
+        } else {
+          message.textContent =
+            "Good try! Correct number was " + answer + ".";
+        }
+
+        input.disabled = true;
+        check.disabled = true;
+      });
+    })();
   </script>
 
 </body>
